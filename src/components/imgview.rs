@@ -6,7 +6,7 @@ pub fn ImgView(imgs:Vec<Asset>) -> Element {
     rsx! {
         if imgs.len() > 1{
             div { id: "imgview",
-                Carousel { id: "img", count: imgs.len(),
+                Carousel { id: "img", count: imgs.len(),autoplay:5,
                     for item in imgs {
                         img { src: item, alt: "..." }
                     }
