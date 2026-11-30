@@ -15,7 +15,7 @@ pub fn NewsBoxs(limit: usize) -> Element {
                     key: "{item.slug}",
                     class: "slide newsbox",
                     to: Route::NewsDetail { slug: item.slug.to_string() },
-                    ImgView {imgs: item.img.to_vec()}
+                    //ImgView {imgs: item.img.to_vec()}
                     h3{"{item.title}"}
                     p{"{item.desc}"}
                 }
