@@ -21,6 +21,7 @@ pub fn Navbar() -> Element {
                     Link { active_class: "active", to: Route::Home {}, "Home" }
                     Link { active_class: "active", to: Route::About {}, "About" }
                     Link { active_class: "active", to: Route::Stacks {}, "Stack" }
+                    Link { active_class: "active", to: Route::Newspage {}, "News" }
                 }
                 ThemeToggle {}
                 // スマホのときだけ表示する(CSS で切り替え)

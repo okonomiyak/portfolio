@@ -43,6 +43,7 @@ pub fn NewsDetail(slug: String) -> Element {
             p { class: "date", "{p.date}" }
             ImgView {imgs: p.img.to_vec() }
             Link { class: "bluebutton", to: Route::Home {}, "ホームに戻る" }
+            Link { class: "whitebutton", to: Route::Newspage {}, "全体を見る" }
         }
     }
 }

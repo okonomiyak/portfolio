@@ -1,0 +1,35 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/functions" as *;
+
+#newspage {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+
+  // カードを並べる(PCは2〜3列、スマホは1列)
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+
+  h1 {
+    grid-column: 1 / -1;   // 見出しは横いっぱい
+    margin: 20px 0 12px;
+    font-size: fluid(28px, 80px, 320px, 800px);
+  }
+
+  // 一覧ではカードを低めにする(.newsbox の min-height: 320px を上書き)
+  .newsbox,
+  .newsbox:not(:has(img)) {
+    min-height: 200px;
+    justify-content: flex-start;
+  }
+
+  // 日付はタイトルの上に小さく
+  .newsbox .date {
+    order: -1;
+    margin: 0 0 8px;
+    font-family: $font-English;
+    font-size: 13px;
+    color: $subtext;
+  }
+}

@@ -4,7 +4,7 @@ mod data;
 
 use components::{Navbar};
 use dioxus::prelude::*;
-use views::{Home,WorkDetail,Stacks,PageNotFound,ProjectDetail,About,NewsDetail};
+use views::{Home,WorkDetail,Stacks,PageNotFound,ProjectDetail,About,NewsDetail,Newspage};
 use crate::data::Stack;
 
 #[derive(Routable, Clone, PartialEq)]
@@ -17,6 +17,8 @@ enum Route {
         About {},
         #[route("/stack")]
         Stacks {},
+        #[route("/news")]
+        Newspage {},
         #[route("/works/:lan")]
         WorkDetail { lan: Stack },
         #[route("/works/:lan/:slug")]

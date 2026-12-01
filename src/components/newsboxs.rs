@@ -1,11 +1,11 @@
 use dioxus::prelude::*;
 
-use crate::{Route, data::NEWS};
-use crate::components::{Carousel, ImgView};
+use crate::{Route, data::NEWS,data::News};
+use crate::components::{Carousel};
 
 #[component]
 pub fn NewsBoxs(limit: usize) -> Element {
-    let items: Vec<_> = NEWS.iter().take(limit).collect();
+    let items: Vec<_> = News::new_sort(NEWS.to_vec()).into_iter().take(limit).collect();
     let count = items.len();
 
     rsx! {
