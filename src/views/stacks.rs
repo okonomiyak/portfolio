@@ -6,6 +6,7 @@ use crate::{components::WorkBoxs, data::Stack};
 #[component]
 pub fn Stacks() -> Element {
     rsx! {
+        document::Title { "Skills | Iwasite" }
         div {
             id:"Skills",
             div {

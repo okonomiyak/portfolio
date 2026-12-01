@@ -5,6 +5,7 @@ use dioxus::prelude::*;
 #[component]
 pub fn About() -> Element {
     rsx! {
+        document::Title { "about | Iwasite" }
         div {
             id: "about", class: "about",
             div { class: "inner",

@@ -7,6 +7,8 @@
   padding: 48px 16px 96px;
   padding-inline: 16px;   // 画面の端にくっつかないように
 
+  p { white-space: pre-line; line-height: 1.9; }
+
   // 見出しとカードを、同じ幅・同じ中央寄せにする
   .header,
   .boxs {

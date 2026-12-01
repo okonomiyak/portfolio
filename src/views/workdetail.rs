@@ -6,6 +6,7 @@ use crate::{Route, data::Stack};
 #[component]
 pub fn WorkDetail(lan: Stack) -> Element {
     rsx! {
+        document::Title { "{lan.name()} | Iwasite" }
         div {
             id:"Detail",
             nav { class: "crumbs",

@@ -8,6 +8,7 @@ use crate::components::{Cworks, NewsBoxs};
 #[component]
 pub fn Home() -> Element {
     rsx! {
+        document::Title { "home | Iwasite" }
         div {
             class:"home",
             section {
