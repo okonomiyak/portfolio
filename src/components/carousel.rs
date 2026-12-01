@@ -59,11 +59,12 @@ pub fn Carousel(
                 for i in 0..count {
                     button {
                         key: "{i}",
+                        class:if i == current() { "dot active" } else { "dot" },
+                        "aria-label": "{ i + 1 }枚目へ",
                         onclick: {
                             let track = track.clone();
                             move |_| scroll_to_child(&track, i)
                         },
-                        { if i == current() { "●" } else { "○" } }
                     }
                 }
             }
