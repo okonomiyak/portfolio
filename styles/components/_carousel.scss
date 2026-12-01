@@ -36,17 +36,17 @@
 
     .dot {
       width: 16px;
-      height: 12px;
+      height: 16px;
       padding: 0;
       border: none;
-      border-radius: 6px;   // 高さの半分 → 丸・横長どちらも角が丸くなる
+      border-radius: 8px;   // 高さの半分 → 丸・横長どちらも角が丸くなる
       background-color: rgba($on-dark, .5);
       cursor: pointer;
       transition: width .3s cubic-bezier(.25, .1, .25, 1),
                   background-color .3s;
 
       &.active {
-        width: 48px;        // 選択中だけ横長
+        width: 52px;        // 選択中だけ横長
         background-color: $on-dark;
       }
 
