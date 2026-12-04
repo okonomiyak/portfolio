@@ -1,8 +1,9 @@
 use dioxus::prelude::*;
 
 use crate::Route;
-use crate::components::{Cworks, NewsBoxs};
-
+use crate::components::{Cworks, NewsBoxs, ProjectsBoxs};
+use crate::data::PROJECTS;
+use crate::data::Stack::Featured;
 
 /// Home page
 #[component]
@@ -46,6 +47,11 @@ pub fn Home() -> Element {
                     id:"Shome",
                     h1 { "色々使える"}
                     Cworks {  } 
+                }
+                div {
+                    id:"Thome",
+                    h1 { "代表作" }
+                    ProjectsBoxs{ps: Featured.projects().collect(),on_img:true}
                 }
             }
             section {

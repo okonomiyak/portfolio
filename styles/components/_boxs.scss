@@ -35,6 +35,48 @@
     color: $subtext;
   }
 
+  // サムネイル(ImgView)。画像1枚なら直下の <img>、複数なら #imgview(カルーセル)になる。
+  // どちらも「枠のサイズを固定し、はみ出す画像だけ縮小する」(object-fit: scale-down)。
+  > img,
+  #imgview img {
+    aspect-ratio: 16 / 10;
+    object-fit: scale-down;    // 枠より大きい画像は縮小、小さい画像はそのまま中央に
+    object-position: center;
+    background-color: $bg;     // カード背景($Sbg)と区別するための余白の色
+  }
+
+  > img {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 12px 24px -12px rgba($shadow, .22);
+  }
+
+  #imgview {
+    width: 100%;
+    margin-block: 0;   // 詳細ページ用の上下 40px の余白を消し、.box 自身の gap に任せる
+    --shot-w: 100%;    // 詳細ページ用(最大720px)の幅を、カード自身の幅に合わせて上書き
+
+    .slider {
+      width: 100%;
+      margin: 0 auto -16px;   // ドットとの間を詰める(詳細ページより小さい分、引く量も小さくする)
+      padding: 0 0 28px;      // 影がはみ出さないための下余白
+      gap: 10px;
+    }
+  }
+
+  // 実績バッジ(例: 「+4000 DL」)
+  .stat {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: $accent;
+    color: $on-dark;
+    font-size: fluid(13px, 15px, 320px, 768px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
   a {
     margin-top: 8px;
     color: $link;

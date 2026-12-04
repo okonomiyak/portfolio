@@ -34,9 +34,11 @@ pub struct StackInfo {
 #[derive(Clone, Copy, PartialEq)] 
 pub enum Stack {
     //Langs
-    Rust,Java,Python,Unity,Arduino,Javascript,
+    Rust,Java,Python,Csharp,Arduino,Javascript,
     //Use
-    ROS2,Kicad,Git,Github,Proxmox,Docker,Arch,
+    Unity,ROS2,Kicad,Git,Github,Proxmox,Docker,Arch,
+    //FEATURED
+    Featured
 }
 
 impl Projects {
@@ -45,6 +47,9 @@ impl Projects {
     }
     pub fn find_by_slug(slug:&str) -> Option<&'static Projects>  {
         PROJECTS.iter().find(|p| p.slug == slug )
+    }
+    pub fn stat(&self) -> Option<&'static str> {
+        STATS.iter().find(|(slug,_)| *slug == self.slug).map(|(_,s)| *s) 
     }
 }
 
@@ -65,10 +70,10 @@ impl News {
 impl Stack {
     pub const LANGS: [Stack; 6] = [
         Stack::Rust, Stack::Java, Stack::Python,
-        Stack::Unity, Stack::Arduino, Stack::Javascript,
+        Stack::Csharp, Stack::Arduino, Stack::Javascript,
     ];
-    pub const TOOLS: [Stack; 7] = [
-        Stack::ROS2,Stack::Kicad,Stack::Git, 
+    pub const TOOLS: [Stack; 8] = [
+        Stack::Unity, Stack::ROS2,Stack::Kicad,Stack::Git, 
         Stack::Github, Stack::Proxmox,Stack::Arch,Stack::Docker,
     ];
 
@@ -80,12 +85,14 @@ impl Stack {
                 img: asset!("/assets/img/lang/java.svg"), desc: "Minecraft の Mod・アドオン" },
             Stack::Python => StackInfo { name: "Python", slug: "python",
                 img: asset!("/assets/img/lang/python.svg"), desc: "自作ニューラルネットワーク" },
-            Stack::Unity => StackInfo { name: "Unity", slug: "unity",
-                img: asset!("/assets/img/lang/unity.svg"), desc: "(C#) ブラウザで遊べるレースゲーム" },
-            Stack::Arduino => StackInfo { name: "Arduino", slug: "arduino",
+            Stack::Csharp => StackInfo { name: "Csharp", slug: "csharp",
+                img: asset!("/assets/img/lang/csharp.svg"), desc: "Unity" },
+            Stack::Arduino => StackInfo { name: "Arduino", slug: "Arduino",
                 img: asset!("/assets/img/lang/arduino.svg"), desc: "ESP32 + ディスプレイ" },
             Stack::Javascript => StackInfo { name: "Javascript", slug: "javascript",
                 img: asset!("/assets/img/lang/javascript.svg"), desc: "Kubejsやwebサイト" },
+            Stack::Unity => StackInfo { name: "Unity", slug: "unity",
+                img: asset!("/assets/img/use/unity.svg"), desc: "(C#) ブラウザで遊べるレースゲーム" },
             Stack::ROS2 => StackInfo { name: "ROS2", slug: "ros2",
                 img: asset!("/assets/img/use/ros2.svg"), desc: "" },
             Stack::Kicad => StackInfo { name: "Kicad", slug: "kicad",
@@ -100,6 +107,8 @@ impl Stack {
                 img: asset!("/assets/img/use/arch.svg"), desc: "" },
             Stack::Docker => StackInfo { name: "Docker", slug: "docker",
                 img: asset!("/assets/img/use/docker.svg"), desc: "" },
+            Stack::Featured => StackInfo { name: "Featured", slug: "featured", 
+                img: asset!("/assets/img/lang/rust.svg"), desc: "大きいプロジェクト" }
         }
     }
 
@@ -134,6 +143,10 @@ impl FromStr for Stack {
 }
 pub const MAIN_CSS: Asset = asset!("/styles/main.scss");
 
+pub const STATS: &[(&str, &str)] = &[
+    ("sbw-extra-armory","+4000 DL"),
+];
+
 pub const PROJECTS: &[Projects] = &[
     Projects {
         slug:"portfolio",
@@ -145,15 +158,23 @@ pub const PROJECTS: &[Projects] = &[
         lang:&[Stack::Rust],
     },
     Projects {
-        slug:"musicyomiagebots",
-        title:"読み上げ&音楽再生bot",
-        desc:"色々再生discordbot",
-        body:"DiscordのVCで読み上げと音楽の再生ができるdiscordbot",
-        url: "https://github.com/okonomiyak/yomiage",
-        img: &[],
-        lang:&[Stack::Rust],
+            slug: "musicyomiagebots",
+            title: "読み上げ&音楽再生bot",
+            desc: "VOICEVOXでチャットを読み上げ、音楽も同時に流せるDiscord bot。Rust製、Dockerで動作",
+            body: "Discordのテキストチャンネルの発言をVOICEVOXで読み上げ、同時にYouTubeやニコニコ動画の音楽も流せるbotです。\n\n\
+                【作った理由:既存の読み上げbotでは音楽再生ができなかったため】\n\n\
+                読み上げと音楽は、別プロセス・別のDiscordアプリとして動かしています。片方を再起動しても、もう片方は止まりません。音声合成のVOICEVOX ENGINEは別コンテナに分け、HTTP APIでつないでいます。ユーザーごとの話者・速さ・高さの設定や、サーバーごとの辞書はSQLiteに保存しています。\n\n\
+                工夫した点:\n\
+                ・連投された発言をキューで順番に読み上げる\n\
+                ・URL・メンション・絵文字・コードブロックを、読み上げやすい文に変換する\n\
+                ・yt-dlpの待ち時間で他の処理が止まらないよう、非同期で呼び出す\n\
+                ・音楽のキューはsongbirdに任せ、再生状態の同期を自分で書かずに済むようにした\n\n\
+                自宅サーバーでDocker Composeを使って常時動かしています。\n\n\
+                【AIとの分担:全体の構成と仕様は自分で決め、実装の一部をClaudeに任せた。動作は実際のサーバーで確認した】",
+            url: "https://github.com/okonomiyak/yomiage",
+            img: &[],
+        lang:&[Stack::Rust, Stack::Featured],
     },
-    // ...(Portfolio と 読み上げbot も、同じ形で slug / body / img を足してください)
     Projects {
         slug: "lifegame",
         title: "LifeGame",
@@ -166,11 +187,22 @@ pub const PROJECTS: &[Projects] = &[
     Projects {
         slug: "discord-task-bot",
         title: "discord_task_bot",
-        desc: "タスクの管理discordbot Web付き",
-        body: "Discordからタスクを管理できるbotです。Webからも見られるようにしています。",
+        desc: "クラスの宿題を共有して管理するDiscord bot。ブラウザから見られるWebダッシュボード付き",
+        body: "クラスの宿題・テスト・タスクを、Discordとブラウザの両方から管理できるbotです。\n\n\
+           【作った理由:Discordでお知らせしてくれるtodoが欲しかったため】\n\n\
+           宿題は、誰か1人が登録すれば全員に共有され、完了は1人ずつ記録されます。期限は「明日」「金曜」「12/5 13:00」のように気軽に書けます。毎週出る宿題は、翌週の分が自動で登録されます。\n\n\
+           Webダッシュボードは、Discordのアカウントでログインして使います。自分とbotの両方が入っているサーバーの情報だけが見られるようにしています。カレンダー表示、達成率、Googleカレンダーへの追加ボタンもあります。\n\n\
+           工夫した点:\n\
+           ・期限前の通知を、夜22時〜朝7時には送らず、前の晩や朝にずらす\n\
+           ・タイムゾーンを指定して期限を解釈し、各自の環境の時刻で表示する\n\
+           ・Discordに貼ったURLが画像付きのカードで表示されるよう、OGPに対応した\n\
+           ・テストを書き、GitHub Actionsで自動で実行している\n\n\
+           技術: Rust(poise / serenity)、axum、SQLite、Discord OAuth2\n\n\
+           【実際の利用状況:例「クラスのサーバーで10人が利用」】\n\n\
+           【AIとの分担:全体の構成と仕様は自分で決め、実装の一部をClaudeに任せた。動作は実際のサーバーで確認した】",
         url: "https://github.com/okonomiyak/discord_task_bot",
         img: &[asset!("assets/img/projects/og.webp")],
-        lang: &[Stack::Rust],
+        lang: &[Stack::Rust,Stack::Featured],
     },
     Projects {
         slug: "squadtp",
@@ -211,11 +243,22 @@ pub const PROJECTS: &[Projects] = &[
     Projects {
         slug: "sbw-extra-armory",
         title: "SBW-Extra-Armory",
-        desc: "SBWアドオンmod",
-        body: "SuperbWarfare(SBW)の追加武器パックです。グレネードランチャー付きカービン、ナイフ、グレネード、SRAWなどを追加します。",
+        desc: "銃Mod「SuperbWarfare」に、武器・防具・車両10種を追加するForge Mod 現在:4000ダウンロード",
+        body: "Minecraft 1.20.1(Forge)の銃Mod「SuperbWarfare」に、武器や車両を追加するアドオンです。\n\n\
+            主な追加内容:\n\
+            ・着弾の直前に3発に分裂するクラスター擲弾と、それを撃つグレネードランチャー\n\
+            ・撃った人の視線に合わせて飛行中に曲がる、ワイヤー誘導式ミサイル(SRAW)\n\
+            ・飛んできたグレネードを撃ち落とすアクティブ防御システム\n\
+            ・フラッシュバン、スタングレネード、投げナイフ、暗視ゴーグル\n\
+            ・データで定義した車両10種\n\n\
+            工夫した点:\n\
+            ・SuperbWarfareの既存の仕組み(弾種の切り替え、弾のエンティティ、車両の組み立て)を使い、本体と同じ操作感にした\n\
+            ・1つのjarで、SuperbWarfareの複数のバージョンに対応した\n\
+            ・ダメージや範囲などのバランスを、サーバーの設定ファイルで変えられるようにした\n\n\
+            【AIとの分担:構成や実装アイデアを私が決め、AIが実装を補助】",
         url: "https://github.com/okonomiyak/SBW-Extra-Armory",
         img: &[],
-        lang: &[Stack::Java],
+        lang: &[Stack::Java,Stack::Featured],
     },
     Projects {
         slug: "campus-sky-attack",

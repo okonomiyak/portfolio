@@ -28,7 +28,7 @@ pub fn Stacks() -> Element {
                 class:"header",
                 h1 {"random Wroks"}
             }
-            ProjectsBoxs{ps: ps}
+            ProjectsBoxs{ps: ps,on_img:false}
         }
     }
 }

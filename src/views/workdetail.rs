@@ -18,7 +18,7 @@ pub fn WorkDetail(lan: Stack) -> Element {
                 class:"header",
                 h1 {"Works " {lan.name()} }
             }
-            ProjectsBoxs { ps: lan.projects().collect() }
+            ProjectsBoxs { ps: lan.projects().collect(),on_img:false }
         }
     }
 }
