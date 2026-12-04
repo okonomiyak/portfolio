@@ -198,7 +198,7 @@ pub const PROJECTS: &[Projects] = &[
            ・Discordに貼ったURLが画像付きのカードで表示されるよう、OGPに対応した\n\
            ・テストを書き、GitHub Actionsで自動で実行している\n\n\
            技術: Rust(poise / serenity)、axum、SQLite、Discord OAuth2\n\n\
-           【実際の利用状況:例「クラスのサーバーで10人が利用」】\n\n\
+           【実際の利用状況:クラスのサーバーで10人が利用】\n\n\
            【AIとの分担:全体の構成と仕様は自分で決め、実装の一部をClaudeに任せた。動作は実際のサーバーで確認した】",
         url: "https://github.com/okonomiyak/discord_task_bot",
         img: &[asset!("assets/img/projects/og.webp")],
