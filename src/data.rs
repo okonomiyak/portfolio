@@ -111,6 +111,9 @@ impl Stack {
     pub fn projects(self) -> impl Iterator<Item = &'static Projects> {
         PROJECTS.iter().filter(move |p| p.lang.contains(&self))
     }
+    pub fn string_to(s: &str) -> Option<Stack>{
+        Self::LANGS.iter().copied().find(|l| l.to_string() == s)
+    }
 }
 
 impl fmt::Display for Stack {

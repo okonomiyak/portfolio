@@ -1,10 +1,14 @@
 use dioxus::{prelude::*};
+use rand::seq::SliceRandom;
 
-use crate::{components::WorkBoxs, data::Stack};
+use crate::{Route, components::{ProjectsBoxs, WorkBoxs}, data::{PROJECTS, Stack ,Projects}};
 
 /// Home page
 #[component]
 pub fn Stacks() -> Element {
+    let mut ps:Vec<&'static Projects> = PROJECTS.iter().collect();
+    ps.shuffle(&mut rand::rng());
+    ps.truncate(3);
     rsx! {
         document::Title { "Skills | Iwasite" }
         div {
@@ -20,6 +24,11 @@ pub fn Stacks() -> Element {
                 h1{"Experience"}
             }
             WorkBoxs { items:Stack::TOOLS.to_vec(),on_link:false}
+            div {
+                class:"header",
+                h1 {"random Wroks"}
+            }
+            ProjectsBoxs{ps: ps}
         }
     }
 }

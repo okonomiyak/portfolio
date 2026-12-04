@@ -29,10 +29,13 @@ pub fn NewsDetail(slug: String) -> Element {
                     class:"projects",
                     h2 { "関連する作品" }
                     ul {
-                        for (lan, proj) in related {
+                        for (_,proj) in related {
                             li { key: "{proj.slug}",
                                 Link {
-                                    to: Route::ProjectDetail { lan, slug: proj.slug.to_string() },
+                                    to: Route::ProjectDetail { 
+                                        langs: proj.lang.first().map(|l| l.to_string()).unwrap_or_default(),
+                                        slug: proj.slug.to_string() 
+                                    },
                                     "{proj.title} を見る >"
                                 }
                             }

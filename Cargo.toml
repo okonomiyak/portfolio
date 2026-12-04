@@ -9,9 +9,13 @@ edition = "2021"
 [dependencies]
 dioxus = { version = "0.7.1", features = ["router"] }
 gloo-timers = { version = "0.4", features = ["futures"] }
+rand = "0.10.4"
 
 [features]
 default = ["web"]
 web = ["dioxus/web"]
 desktop = ["dioxus/desktop"]
 mobile = ["dioxus/mobile"]
+
+[target.wasm32-unknown-unknown.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }

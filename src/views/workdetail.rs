@@ -1,6 +1,6 @@
 use dioxus::{prelude::*};
 
-use crate::{Route, data::Stack};
+use crate::{Route, components::ProjectsBoxs, data::Stack};
 
 /// Home page
 #[component]
@@ -18,17 +18,7 @@ pub fn WorkDetail(lan: Stack) -> Element {
                 class:"header",
                 h1 {"Works " {lan.name()} }
             }
-            div {
-                class:"boxs",
-                for p in lan.projects(){
-                    div {
-                        class:"box",
-                        h2 { "{p.title}" }
-                        p { "{p.desc}" }
-                        Link { to: Route::ProjectDetail { lan, slug: p.slug.to_string() }, "見る >" }
-                    }
-                }
-            }
+            ProjectsBoxs { ps: lan.projects().collect() }
         }
     }
 }

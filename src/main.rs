@@ -21,8 +21,8 @@ enum Route {
         Newspage {},
         #[route("/works/:lan")]
         WorkDetail { lan: Stack },
-        #[route("/works/:lan/:slug")]
-        ProjectDetail { lan: Stack, slug: String },
+        #[route("/works/:langs/:slug")]
+        ProjectDetail { langs: String, slug: String },
         #[route("/news/:slug")]
         NewsDetail { slug: String},
         #[route("/:..route")]

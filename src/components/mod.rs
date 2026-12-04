@@ -7,6 +7,7 @@ mod newsboxs;
 mod carousel;
 mod imgview;
 mod theme_toggle;
+mod projectsboxs;
 
 pub use navbar::Navbar;
 pub use footer::Footer;
@@ -18,3 +19,4 @@ pub use newsboxs::NewsBoxs;
 pub use carousel::Carousel;
 pub use imgview::ImgView;
 pub use theme_toggle::ThemeToggle;
+pub use projectsboxs::ProjectsBoxs;

@@ -3,7 +3,10 @@ use dioxus::prelude::*;
 use crate::{Route, components::ImgView, data::{Projects, Stack}, views::PageNotFound};
 
 #[component]
-pub fn ProjectDetail(lan:Stack,slug:String) -> Element {
+pub fn ProjectDetail(langs:String,slug:String) -> Element {
+    let Some(lan) = Stack::string_to(&langs) else {
+        return rsx! { PageNotFound { route: vec![] } };   // return と ; が必要
+    };
     let Some(p) = Projects::find(lan, &slug) else {
         return rsx! { PageNotFound { route: vec![] } };   // return と ; が必要
     };
@@ -13,7 +16,7 @@ pub fn ProjectDetail(lan:Stack,slug:String) -> Element {
             nav { class: "crumbs",
                 Link { to: Route::Stacks {}, "Stack" }
                 " / "
-                Link { to: Route::WorkDetail { lan }, "{lan.name()}" }
+                Link { to: Route::WorkDetail { lan }, "{langs}" }
                 " / {p.title}"
             }
             h1 { "{p.title}" }
